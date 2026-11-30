@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import Section from '../components/Section';
 import EditProfileDialog from '../components/EditProfileDialog';
+import Polaroid from '../components/Polaroid';
 import type { Profile } from '../types';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
 
@@ -43,12 +44,14 @@ export default function About({
           ))}
         </div>
 
+        <div className="space-y-8 self-start">
+        <Polaroid src="/kehla-booth.jpg" caption="At the Kehla booth" />
         <motion.ul
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="flex flex-wrap gap-2 self-start"
+          className="flex flex-wrap gap-2"
         >
           {stack.map((item) => (
             <motion.li
@@ -60,6 +63,7 @@ export default function About({
             </motion.li>
           ))}
         </motion.ul>
+        </div>
       </div>
     </Section>
   );

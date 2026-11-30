@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import type { MouseEvent } from 'react';
 import type { Project } from '../types';
 import EditProjectDialog from './EditProjectDialog';
 import ToggleProjectFeaturedButton from './ToggleProjectFeaturedButton';
@@ -18,13 +19,44 @@ export default function ProjectCard({
   const { token } = useAdmin();
   const showAdminControls = editable && !!onUpdated && !!token;
 
+  const mx = useMotionValue(50);
+  const my = useMotionValue(50);
+  const rx = useSpring(0, { stiffness: 150, damping: 18 });
+  const ry = useSpring(0, { stiffness: 150, damping: 18 });
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(233,196,168,0.35), transparent 60%)`;
+
+  function onMove(e: MouseEvent<HTMLElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    mx.set(px * 100);
+    my.set(py * 100);
+    ry.set((px - 0.5) * 6);
+    rx.set((0.5 - py) * 6);
+  }
+
+  function onLeave() {
+    rx.set(0);
+    ry.set(0);
+  }
+
   return (
     <motion.article
       variants={fadeUpItem}
-      className="group flex flex-col rounded-xl border border-border bg-linear-to-br from-surface to-surface/60 p-6 shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      whileHover={{ y: -6 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/80 p-6 shadow-[0_1px_2px_rgba(42,33,27,0.04),0_8px_24px_-12px_rgba(42,33,27,0.12)] backdrop-blur transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_2px_4px_rgba(42,33,27,0.05),0_24px_48px_-20px_rgba(184,97,63,0.35)]"
     >
+      <motion.div
+        aria-hidden
+        style={{ background: spotlight }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-semibold text-heading">
+        <h3 className="relative text-xl font-semibold text-heading">
           <Link to={`/projects/${project.id}`} className="hover:text-accent">
             {project.title}
           </Link>
@@ -44,20 +76,20 @@ export default function ProjectCard({
         </div>
       </div>
 
-      <p className="mt-3 flex-1 text-sm text-text-muted">{project.description}</p>
+      <p className="relative mt-3 flex-1 text-sm leading-relaxed text-text-muted">{project.description}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="relative mt-4 flex flex-wrap gap-2">
         {project.tech_stack.map((tech) => (
           <li
             key={tech}
-            className="rounded-md bg-bg px-2 py-1 font-mono text-xs text-accent ring-1 ring-border"
+            className="relative rounded-full bg-bg px-2.5 py-1 font-mono text-xs text-accent-dark ring-1 ring-border"
           >
             {tech}
           </li>
         ))}
       </ul>
 
-      <div className="mt-5 flex gap-4 text-sm">
+      <div className="relative mt-5 flex gap-4 text-sm">
         <Link to={`/projects/${project.id}`} className="text-text-muted transition hover:text-accent">
           View Details →
         </Link>
