@@ -5,17 +5,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-bg: #f5efe6;
-  --color-surface: #fffaf3;
-  --color-border: #e6dccd;
-  --color-text: #4a3f36;
-  --color-text-muted: #85766a;
-  --color-heading: #2a211b;
-  --color-accent: #b8613f;
-  --color-accent-dark: #9a4e31;
-  --color-accent-soft: #e9c4a8;
-  --color-sage: #8a9a7b;
-  --font-serif: 'Fraunces', Georgia, serif;
+  --color-bg: #f1efea;
+  --color-surface: #fbfaf7;
+  --color-border: #dfdbd2;
+  --color-text: #3b3f3c;
+  --color-text-muted: #6f746f;
+  --color-heading: #1b1f1d;
+  --color-accent: #2f5d50;
+  --color-accent-dark: #224539;
+  --color-accent-soft: #cfdfd6;
+  --color-sage: #c98a2b;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 
   --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -23,12 +23,12 @@
 
 @utility text-gradient {
   color: var(--color-heading);
-  font-family: var(--font-serif);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
 }
 
-@utility font-serif {
-  font-family: var(--font-serif);
+@utility font-display {
+  font-family: var(--font-display);
 }
 
 @keyframes marquee {
@@ -63,8 +63,8 @@
   h2,
   h3 {
     @apply text-heading font-semibold;
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -154,7 +154,7 @@
   --border: var(--color-border);
   --input: var(--color-border);
   --ring: var(--color-accent);
-  --radius: 0.875rem;
+  --radius: 0.75rem;
   --chart-1: var(--color-accent);
   --chart-2: var(--color-accent-soft);
   --chart-3: var(--color-text-muted);

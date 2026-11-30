@@ -67,7 +67,7 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'border-b border-border/80 bg-bg/75 shadow-[0_4px_20px_-12px_rgba(42,33,27,0.15)] backdrop-blur-md' : 'border-b border-transparent'
+        scrolled ? 'border-b border-border/80 bg-bg/75 shadow-[0_4px_20px_-12px_rgba(27,31,29,0.15)] backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
       <nav
@@ -78,7 +78,7 @@ export default function Navbar() {
         <a
           href="#top"
           onClick={(event) => handleHashClick(event, '#top')}
-          className="font-serif text-xl font-semibold text-heading"
+          className="font-display text-xl font-semibold text-heading"
         >
           danil<span className="text-accent">.</span>top
         </a>

@@ -23,7 +23,7 @@ export default function ProjectCard({
   const my = useMotionValue(50);
   const rx = useSpring(0, { stiffness: 150, damping: 18 });
   const ry = useSpring(0, { stiffness: 150, damping: 18 });
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(233,196,168,0.35), transparent 60%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(207,223,214,0.5), transparent 60%)`;
 
   function onMove(e: MouseEvent<HTMLElement>) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -48,7 +48,7 @@ export default function ProjectCard({
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/80 p-6 shadow-[0_1px_2px_rgba(42,33,27,0.04),0_8px_24px_-12px_rgba(42,33,27,0.12)] backdrop-blur transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_2px_4px_rgba(42,33,27,0.05),0_24px_48px_-20px_rgba(184,97,63,0.35)]"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(27,31,29,0.04),0_8px_24px_-12px_rgba(27,31,29,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_2px_4px_rgba(27,31,29,0.05),0_24px_48px_-20px_rgba(47,93,80,0.35)]"
     >
       <motion.div
         aria-hidden

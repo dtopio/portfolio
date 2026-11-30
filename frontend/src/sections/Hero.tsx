@@ -58,7 +58,7 @@ function RotatingWord() {
           animate={{ y: '0%', opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-start-1 row-start-1 font-serif text-accent italic"
+          className="col-start-1 row-start-1 font-display font-semibold text-accent"
         >
           {ROTATING[i]}
         </motion.span>
@@ -89,7 +89,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
         <div>
         <motion.p
           {...rise(0)}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-sm text-text-muted shadow-sm backdrop-blur"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-sm text-text-muted shadow-sm"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage/70" />
@@ -98,7 +98,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
           Open to freelance · {profile?.location ?? 'Phnom Penh, Cambodia'}
         </motion.p>
 
-        <h1 className="mt-6 font-serif text-5xl font-semibold tracking-tight text-heading sm:text-7xl">
+        <h1 className="mt-6 font-display text-5xl font-bold tracking-tighter text-heading sm:text-7xl">
           {['Danil', 'Top'].map((w, i) => (
             <motion.span
               key={w}
@@ -141,7 +141,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
                 href={CV_DOWNLOAD_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex rounded-full border border-border bg-surface/70 px-6 py-3 text-sm font-medium text-heading backdrop-blur transition hover:border-accent hover:text-accent"
+                className="inline-flex rounded-full border border-border bg-surface/70 px-6 py-3 text-sm font-medium text-heading transition hover:border-accent hover:text-accent"
               >
                 Download CV
               </a>
@@ -150,7 +150,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
           <Magnetic>
             <a
               href="#contact"
-              className="inline-flex rounded-full border border-border bg-surface/70 px-6 py-3 text-sm font-medium text-heading backdrop-blur transition hover:border-accent hover:text-accent"
+              className="inline-flex rounded-full border border-border bg-surface/70 px-6 py-3 text-sm font-medium text-heading transition hover:border-accent hover:text-accent"
             >
               Contact Me
             </a>

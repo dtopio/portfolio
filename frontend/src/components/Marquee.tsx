@@ -9,10 +9,10 @@ export default function Marquee({ items }: { items: string[] }) {
           <li
             key={i}
             aria-hidden={i >= items.length}
-            className="flex items-center gap-10 font-serif text-2xl text-text-muted/70 italic sm:text-3xl"
+            className="flex items-center gap-10 font-display text-2xl font-medium text-text-muted/60 sm:text-3xl"
           >
             {item}
-            <span className="text-accent/60 not-italic">✦</span>
+            <span className="text-sage">/</span>
           </li>
         ))}
       </ul>
