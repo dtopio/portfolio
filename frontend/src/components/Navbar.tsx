@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
@@ -27,6 +28,36 @@ export default function Navbar() {
   });
   const hasUnread = (messages ?? []).some((message) => !message.read_at);
 
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    const timer = setTimeout(() => {
+      LINKS.forEach((l) => {
+        const el = document.querySelector(l.href);
+        if (el) observer.observe(el);
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [location.pathname]);
+
   function handleHashClick(event: MouseEvent<HTMLAnchorElement>, hash: string) {
     if (location.pathname === '/') return;
     event.preventDefault();
@@ -34,26 +65,42 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-bg/70 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled ? 'border-b border-border/80 bg-bg/75 shadow-[0_4px_20px_-12px_rgba(42,33,27,0.15)] backdrop-blur-md' : 'border-b border-transparent'
+      }`}
+    >
+      <nav
+        className={`mx-auto flex max-w-5xl items-center justify-between px-6 transition-all duration-300 ${
+          scrolled ? 'py-3' : 'py-5'
+        }`}
+      >
         <a
           href="#top"
           onClick={(event) => handleHashClick(event, '#top')}
-          className="text-gradient font-mono text-lg font-semibold"
+          className="font-serif text-xl font-semibold text-heading"
         >
           danil<span className="text-accent">.</span>top
         </a>
 
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={(event) => handleHashClick(event, link.href)}
-                className="group relative text-sm text-text-muted transition hover:text-accent"
+                className={`relative rounded-full px-3 py-1.5 text-sm transition ${
+                  active === link.href ? 'text-heading' : 'text-text-muted hover:text-accent'
+                }`}
               >
+                {active === link.href && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-surface shadow-sm ring-1 ring-border"
+                  />
+                )}
                 {link.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
               </a>
             </li>
           ))}

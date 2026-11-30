@@ -1,7 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AdminProvider } from './context/AdminContext';
+import { MotionConfig } from 'framer-motion';
 import Background from './components/Background';
+import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import PreviewBanner from './components/PreviewBanner';
 import Footer from './components/Footer';
@@ -26,6 +28,8 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AdminProvider>
         <BrowserRouter>
+          <MotionConfig reducedMotion="user">
+          <ScrollProgress />
           <Background />
           <Navbar />
           <PreviewBanner />
@@ -40,6 +44,7 @@ function App() {
             </Routes>
           </main>
           <Footer />
+          </MotionConfig>
         </BrowserRouter>
       </AdminProvider>
     </QueryClientProvider>
