@@ -6,7 +6,7 @@ export default function PreviewBanner() {
   if (!previewMode) return null;
 
   return (
-    <div className="flex items-center justify-center gap-3 bg-accent px-4 py-2 text-sm font-medium text-bg">
+    <div className="flex items-center justify-center gap-3 bg-accent px-4 py-2 text-sm font-medium text-surface">
       Previewing as a visitor — admin controls are hidden.
       <button
         type="button"

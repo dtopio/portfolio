@@ -71,7 +71,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
       >
         <a
           href="#projects"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-bg shadow-lg shadow-accent/25 transition hover:bg-accent-dark hover:shadow-accent/40"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-surface shadow-md shadow-accent/20 transition hover:bg-accent-dark hover:shadow-accent/30"
         >
           View Projects
         </a>
