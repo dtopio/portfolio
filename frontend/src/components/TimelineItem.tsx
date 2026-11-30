@@ -25,7 +25,7 @@ export default function TimelineItem({
       variants={fadeUpItem}
       className="relative rounded-lg border-l-2 border-border py-2 pl-6 transition hover:border-accent/60"
     >
-      <span className="absolute -left-1.75 top-3.5 h-3 w-3 rounded-full bg-accent shadow-[0_0_0_4px_rgba(184,97,63,0.15)]" />
+      <span className="absolute -left-1.75 top-3.5 h-3 w-3 rounded-full bg-accent shadow-[0_0_0_4px_rgba(47,93,80,0.15)]" />
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-semibold text-heading">{experience.title}</h3>

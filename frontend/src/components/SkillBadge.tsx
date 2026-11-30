@@ -33,12 +33,12 @@ export default function SkillBadge({
       <span className="flex items-center gap-2.5">
         {skill.icon && (
           <img
-            src={`https://cdn.simpleicons.org/${skill.icon}/2dd4bf`}
+            src={`https://cdn.simpleicons.org/${skill.icon}`}
             alt=""
             width={16}
             height={16}
             loading="lazy"
-            className="h-4 w-4 shrink-0 opacity-90"
+            className="h-5 w-5 shrink-0"
             onError={(event) => {
               event.currentTarget.style.display = 'none';
             }}

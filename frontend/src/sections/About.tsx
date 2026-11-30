@@ -1,20 +1,10 @@
 import { motion } from 'framer-motion';
+import { Briefcase, MapPin, Rocket, Smartphone } from 'lucide-react';
 import Section from '../components/Section';
 import EditProfileDialog from '../components/EditProfileDialog';
 import Polaroid from '../components/Polaroid';
 import type { Profile } from '../types';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
-
-const DEFAULT_STACK = [
-  'Vue 3',
-  'React',
-  'TypeScript',
-  'Laravel',
-  'Node.js',
-  'Tailwind CSS',
-  'PostgreSQL',
-  'MongoDB',
-];
 
 const DEFAULT_BIO = `I'm a dual-degree Computer Science (Fort Hays State University, Kansas) and Information Technology Management (American University of Phnom Penh) graduate. As a Software Developer and Teaching Assistant at AUPP, I shipped end-to-end features on two large-scale platforms — Request Engine and a High School Student Information System — spanning UI/UX, REST API integration, database operations, and performance optimisation.
 
@@ -27,8 +17,13 @@ export default function About({
   profile: Profile | null;
   onUpdated: () => void;
 }) {
+  const FACTS = [
+    { label: 'Now', value: 'Lead Dev @ Kehla', icon: Briefcase },
+    { label: 'Shipping since', value: '2024', icon: Rocket },
+    { label: 'Builds for', value: 'Web & mobile', icon: Smartphone },
+    { label: 'Based in', value: 'Phnom Penh', icon: MapPin },
+  ];
   const paragraphs = (profile?.bio ?? DEFAULT_BIO).split(/\n{2,}/).filter(Boolean);
-  const stack = profile?.stack && profile.stack.length > 0 ? profile.stack : DEFAULT_STACK;
 
   return (
     <Section
@@ -37,34 +32,39 @@ export default function About({
       title="About"
       action={profile && <EditProfileDialog profile={profile} onUpdated={onUpdated} />}
     >
-      <div className="grid gap-8 sm:grid-cols-3">
-        <div className="space-y-4 text-text-muted sm:col-span-2">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div className="max-w-2xl space-y-4 leading-relaxed text-text-muted">
           {paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
 
-        <div className="space-y-8 self-start">
-        <Polaroid src="/kehla-booth.jpg" caption="At the Kehla booth" />
-        <motion.ul
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="flex flex-wrap gap-2"
-        >
-          {stack.map((item) => (
-            <motion.li
-              key={item}
-              variants={fadeUpItem}
-              className="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-accent ring-1 ring-border"
-            >
-              {item}
-            </motion.li>
-          ))}
-        </motion.ul>
+        <div className="w-full md:w-72">
+          <Polaroid src="/kehla-booth.jpg" caption="Kehla · FrancoTech 2026" />
         </div>
       </div>
+
+      <motion.dl
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-60px' }}
+        className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 rounded-3xl bg-accent-soft/35 px-6 py-7 sm:px-8 md:grid-cols-4"
+      >
+        {FACTS.map(({ label, value, icon: Icon }) => (
+          <motion.div key={label} variants={fadeUpItem} className="flex items-center gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-accent shadow-sm">
+              <Icon className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            <div className="min-w-0">
+              <dt className="text-xs text-text-muted">{label}</dt>
+              <dd className="font-display text-[15px] font-semibold whitespace-nowrap text-heading sm:text-base">
+                {value}
+              </dd>
+            </div>
+          </motion.div>
+        ))}
+      </motion.dl>
     </Section>
   );
 }

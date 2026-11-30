@@ -33,8 +33,8 @@ export default function Section({ id, index, title, subtitle, action, children }
         />
         <motion.h2
           variants={{
-            hidden: { opacity: 0, y: 20, filter: 'blur(6px)' },
-            visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay: 0.15, ease } },
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.15, ease } },
           }}
           className="text-3xl font-semibold text-heading sm:text-4xl"
         >

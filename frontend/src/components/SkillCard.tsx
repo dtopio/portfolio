@@ -39,12 +39,12 @@ export default function SkillCard({
 
       {skill.icon ? (
         <img
-          src={`https://cdn.simpleicons.org/${skill.icon}/2dd4bf`}
+          src={`https://cdn.simpleicons.org/${skill.icon}`}
           alt=""
           width={32}
           height={32}
           loading="lazy"
-          className="h-8 w-8 opacity-90"
+          className="h-8 w-8"
           onError={(event) => {
             event.currentTarget.style.display = 'none';
           }}
